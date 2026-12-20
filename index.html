@@ -49,505 +49,536 @@
         <div id="app-logo-bg-pattern" class="app-logo-bg-pattern"></div>
     </div>
 
-    <header class="bg-cotral-header text-white shadow-md relative z-30">
-        <div class="max-w-xl mx-auto px-4 py-4 flex flex-col items-center justify-center gap-1.5 text-center">
-            <span class="text-3xl sm:text-4xl font-black tracking-wider uppercase leading-none text-white">COTRAL</span>
-            <img src="https://www.uiltrasportilazio.it/wp-content/uploads/2021/01/Logo_UILT-Lazio-h100.png" alt="Logo UILTRASPORTI Lazio" class="h-7 sm:h-8 w-auto max-w-[160px] object-contain bg-white/95 rounded-lg px-2 py-0.5">
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-xl w-full mx-auto px-4 pt-4 space-y-5 relative z-10">
-
-        <!-- BARRA SELEZIONE TRIMESTRE, MESI & STIMA PREMIO LIVE -->
-        <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-3xl shadow-xs px-4 py-3 space-y-2.5">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex flex-col flex-1 min-w-0">
-                    <div class="flex items-center gap-2 mb-1">
-                        <label for="trimestre-selector" class="text-[10px] font-extrabold uppercase tracking-wider text-cotral-royal">TRIMESTRE DI RIFERIMENTO</label>
-                        <button type="button" onclick="openModal('modal-guida')" class="text-[10px] font-bold text-slate-500 hover:text-cotral-royal flex items-center gap-0.5 underline">
-                            <i data-lucide="help-circle" class="w-3 h-3"></i> Guida rapida
-                        </button>
-                    </div>
-                    <div class="relative">
-                        <select id="trimestre-selector" onchange="onTrimestreSelectChange()" class="w-full appearance-none bg-blue-50/80 border border-cotral-royal/30 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cotral-royal">
-                            <option value="1">1° Trimestre: Agosto – Ottobre</option>
-                            <option value="2" selected>2° Trimestre: Novembre – Gennaio</option>
-                            <option value="3">3° Trimestre: Febbraio – Aprile</option>
-                            <option value="4">4° Trimestre: Maggio – Luglio</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-cotral-royal pointer-events-none absolute right-2.5 top-2.5"></i>
-                    </div>
-                </div>
-                <div class="text-right shrink-0 bg-blue-50/80 border border-blue-200/80 rounded-2xl px-3 py-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">PREMIO MESE</span>
-                    <span id="top-stima-premio" class="text-xl sm:text-2xl font-black text-cotral-royal tracking-tight">0,00 €</span>
-                </div>
+    <!-- SCHERMATA DI ACCESSO FIREBASE -->
+    <div id="auth-gate" class="min-h-screen flex items-center justify-center px-4 py-8 relative z-50">
+        <div class="w-full max-w-sm bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+            <div class="bg-cotral-header text-white px-5 py-5 text-center space-y-1.5">
+                <span class="text-2xl font-black tracking-wider uppercase block leading-none">COTRAL</span>
+                <p class="text-xs text-blue-100 font-medium">Accesso riservato • KPI &amp; Straordinari</p>
             </div>
-            <div class="flex items-center justify-between gap-2">
-                <div id="quarter-month-pills" class="grid grid-cols-3 gap-1.5 flex-1"></div>
-                <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-0.5 shrink-0">
-                    <button type="button" onclick="stepMonth(-1)" title="Mese precedente" aria-label="Mese precedente" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition text-slate-700">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <label for="month-year-selector" class="sr-only">Mese e Anno</label>
-                    <select id="month-year-selector" onchange="onCombinedMonthChange()" class="bg-transparent px-1.5 py-1 text-xs font-bold text-slate-700 focus:outline-none"></select>
-                    <button type="button" onclick="stepMonth(1)" title="Mese successivo" aria-label="Mese successivo" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition text-slate-700">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
+            <div class="p-5 space-y-3.5">
+                <div id="auth-checking" class="text-center py-4 text-xs font-semibold text-slate-600">
+                    Verifica accesso in corso...
                 </div>
+                <form id="auth-login-form" class="hidden space-y-3">
+                    <div>
+                        <label for="auth-email" class="text-[11px] font-bold text-slate-600 block mb-1">Email autorizzata</label>
+                        <input id="auth-email" type="email" required autocomplete="email" placeholder="nome@esempio.it" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-cotral-royal">
+                    </div>
+                    <div>
+                        <label for="auth-password" class="text-[11px] font-bold text-slate-600 block mb-1">Password condivisa</label>
+                        <input id="auth-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-cotral-royal">
+                    </div>
+                    <button id="auth-submit-btn" type="submit" class="w-full bg-cotral-royal hover:bg-cotral-header text-white text-sm font-extrabold py-2.5 rounded-xl shadow-sm transition">
+                        Entra
+                    </button>
+                </form>
+                <p id="auth-error" class="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 hidden"></p>
             </div>
         </div>
+    </div>
 
-        <!-- TAB 1: DIARIO & PREMIO MESE -->
-        <section id="view-giornaliero" class="app-view space-y-5">
-            <div class="bg-cotral-royal text-white rounded-3xl p-5 shadow-lg space-y-4">
-                <div class="flex items-start justify-between gap-3">
-                    <div class="space-y-1">
-                        <span id="card-status-pill" class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-cotral-gold text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                            <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                            <span>Inserisci i turni del mese</span>
-                        </span>
-                        <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-white">Riepilogo Premio <span id="card-title-month">Novembre 2026</span></h2>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <span class="text-[10px] uppercase tracking-wider text-blue-200 block">Totale Mese</span>
-                        <span id="card-totale-mese" class="text-2xl sm:text-3xl font-black text-cotral-gold tracking-tight">0,00 €</span>
-                    </div>
-                </div>
-
-                <div class="bg-cotral-darkbanner rounded-2xl p-3.5 border border-white/10 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-semibold text-blue-100">Avanzamento Turni Utili (22: KPI 1+3 • ≥23: completo)</span>
-                        <span id="card-turni-progress-label" class="font-extrabold text-cotral-gold">0 / 25</span>
-                    </div>
-                    <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden relative">
-                        <div id="card-turni-progress-bar" class="bg-cotral-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between text-[10px] text-blue-200 font-medium">
-                        <span>0</span><span>22 (KPI 1+3)</span><span>23 (+45€)</span><span>24 (+60€)</span><span>25+ (+85€)</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-medium text-blue-100">Turni Utili / Lav. Eff.</span>
-                            <span id="card-turni-badge" class="bg-cotral-royal text-[11px] font-extrabold text-cotral-gold px-2 py-0.5 rounded-lg">0 / 0</span>
-                        </div>
-                        <span id="card-fascia-turni" class="text-sm font-extrabold text-white mt-1.5">Fascia 4 (0 €)</span>
-                    </div>
-                    <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-medium text-blue-100">Saldo vs 06:31</span>
-                            <span id="card-moltiplicatore" class="bg-cotral-gold text-cotral-header text-[11px] font-black px-2 py-0.5 rounded-lg">0.0x</span>
-                        </div>
-                        <span id="card-bilancio-ore" class="text-base sm:text-lg font-extrabold text-white mt-1">In pari (0h 00m)</span>
-                        <span id="card-bilancio-sub" class="text-[10px] text-blue-200 leading-tight mt-0.5">Turno + Straordinario in pari con 06:31</span>
-                    </div>
-                    <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
-                        <span class="text-[11px] font-medium text-blue-100">Regolarità / Km (KPI 1)</span>
-                        <span id="card-fascia-reg" class="text-sm font-extrabold text-white mt-1.5">Fascia 1 (+50 €)</span>
-                    </div>
-                    <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
-                        <span class="text-[11px] font-medium text-blue-100">Evitato Sinistri (KPI 3)</span>
-                        <span id="card-indennita-note" class="text-sm font-extrabold text-emerald-300 mt-1.5">Bonus +30,00 €</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/5 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-bold text-white block">Cumulo Assenze</span>
-                            <span id="card-cumulo-sub" class="text-[10px] text-blue-200">Max 3 gg consentiti</span>
-                        </div>
-                        <span id="card-cumulo-val" class="text-base font-extrabold text-white shrink-0">0 / 3</span>
-                    </div>
-                    <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/5 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-bold text-white block">Malattia (ev. / gg)</span>
-                            <span id="card-malattia-sub" class="text-[10px] text-blue-200">Max 1 ev. • &lt;4 gg</span>
-                        </div>
-                        <span id="card-malattia-val" class="text-base font-extrabold text-white shrink-0">0/1 • 0g</span>
-                    </div>
-                </div>
-
-                <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/10 flex items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-cotral-gold block">Bonus Semestrale Live</span>
-                        <span class="text-xs font-semibold text-white">Welfare: <strong id="card-live-welfare-turni">0 / 139</strong> • Festivi: <strong id="card-live-festivi">0</strong></span>
-                    </div>
-                    <span id="card-live-sem-euro" class="text-base font-extrabold text-cotral-gold shrink-0">0,00 €</span>
-                </div>
-
-                <div id="card-warning-box" class="hidden bg-amber-500/20 border border-amber-300/40 rounded-2xl p-3 text-xs text-amber-100 space-y-1">
-                    <div class="flex items-center gap-1.5 font-bold text-cotral-gold">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
-                        <span id="card-warning-title">Premio mensile non ancora maturato</span>
-                    </div>
-                    <ul id="card-warning-list" class="list-disc list-inside text-[11px] space-y-0.5 text-blue-50"></ul>
-                </div>
+    <!-- CONTENITORE APP (VISIBILE SOLO DOPO LOGIN AUTORIZZATO) -->
+    <div id="app-shell" class="hidden flex-grow flex flex-col">
+        <header class="bg-cotral-header text-white shadow-md relative z-30">
+            <div class="max-w-xl mx-auto px-4 py-4 flex flex-col items-center justify-center gap-1.5 text-center relative">
+                <span class="text-3xl sm:text-4xl font-black tracking-wider uppercase leading-none text-white">COTRAL</span>
+                <img src="https://www.uiltrasportilazio.it/wp-content/uploads/2021/01/Logo_UILT-Lazio-h100.png" alt="Logo UILTRASPORTI Lazio" class="h-7 sm:h-8 w-auto max-w-[160px] object-contain bg-white/95 rounded-lg px-2 py-0.5">
+                <button id="auth-logout-btn" type="button" title="Esci" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition">
+                    Esci
+                </button>
             </div>
+        </header>
 
-            <!-- ANDAMENTO TRIMESTRE -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-2">
-                    <div>
-                        <span id="quick-trim-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-cotral-royal block">2° TRIMESTRE • NOV – GEN</span>
-                        <h2 class="font-bold text-sm text-slate-900">Andamento Trimestre</h2>
+        <main class="flex-grow max-w-xl w-full mx-auto px-4 pt-4 space-y-5 relative z-10">
+
+            <!-- BARRA SELEZIONE TRIMESTRE, MESI & STIMA PREMIO LIVE -->
+            <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-3xl shadow-xs px-4 py-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <label for="trimestre-selector" class="text-[10px] font-extrabold uppercase tracking-wider text-cotral-royal">TRIMESTRE DI RIFERIMENTO</label>
+                            <button type="button" onclick="openModal('modal-guida')" class="text-[10px] font-bold text-slate-500 hover:text-cotral-royal flex items-center gap-0.5 underline">
+                                <i data-lucide="help-circle" class="w-3 h-3"></i> Guida rapida
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <select id="trimestre-selector" onchange="onTrimestreSelectChange()" class="w-full appearance-none bg-blue-50/80 border border-cotral-royal/30 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cotral-royal">
+                                <option value="1">1° Trimestre: Agosto – Ottobre</option>
+                                <option value="2" selected>2° Trimestre: Novembre – Gennaio</option>
+                                <option value="3">3° Trimestre: Febbraio – Aprile</option>
+                                <option value="4">4° Trimestre: Maggio – Luglio</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-cotral-royal pointer-events-none absolute right-2.5 top-2.5"></i>
+                        </div>
                     </div>
-                    <div class="text-right">
-                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Totale Trimestre</span>
-                        <span id="quick-trim-sum" class="text-base sm:text-lg font-extrabold text-cotral-royal">0,00 €</span>
+                    <div class="text-right shrink-0 bg-blue-50/80 border border-blue-200/80 rounded-2xl px-3 py-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">PREMIO MESE</span>
+                        <span id="top-stima-premio" class="text-xl sm:text-2xl font-black text-cotral-royal tracking-tight">0,00 €</span>
                     </div>
                 </div>
-                <div id="quick-trim-month-cards" class="p-3 grid grid-cols-3 gap-2"></div>
-            </div>
-
-            <!-- DIARIO GIORNALIERO -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="px-4 py-4 border-b border-slate-100 space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-2xl bg-blue-50 text-cotral-royal flex items-center justify-center shrink-0">
-                            <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h2 class="font-bold text-sm sm:text-base text-slate-900">Diario Giornaliero</h2>
-                            <p class="text-[11px] text-slate-500">Turno + Straordinario confrontati con <strong>06:31</strong> • solo Positivo / Negativo / In pari</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-0.5">
-                        <button type="button" onclick="fillWorkdaysWithShifts()" class="flex-1 bg-cotral-royal hover:bg-cotral-header text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-                            <span>Compila tutti i feriali (Lun–Ven)</span>
+                <div class="flex items-center justify-between gap-2">
+                    <div id="quarter-month-pills" class="grid grid-cols-3 gap-1.5 flex-1"></div>
+                    <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-0.5 shrink-0">
+                        <button type="button" onclick="stepMonth(-1)" title="Mese precedente" aria-label="Mese precedente" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition text-slate-700">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
-                        <button type="button" onclick="clearCurrentMonthCalendar()" title="Svuota tutto il mese" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>Svuota</span>
+                        <label for="month-year-selector" class="sr-only">Mese e Anno</label>
+                        <select id="month-year-selector" onchange="onCombinedMonthChange()" class="bg-transparent px-1.5 py-1 text-xs font-bold text-slate-700 focus:outline-none"></select>
+                        <button type="button" onclick="stepMonth(1)" title="Mese successivo" aria-label="Mese successivo" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition text-slate-700">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
-                <div id="monthly-rows-container" class="divide-y divide-slate-200/80"></div>
             </div>
 
-            <!-- PARAMETRI KPI 1 & KPI 3 -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-blue-50 text-cotral-royal flex items-center justify-center">
-                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <!-- TAB 1: DIARIO & PREMIO MESE -->
+            <section id="view-giornaliero" class="app-view space-y-5">
+                <div class="bg-cotral-royal text-white rounded-3xl p-5 shadow-lg space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <span id="card-status-pill" class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-cotral-gold text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                                <span>Inserisci i turni del mese</span>
+                            </span>
+                            <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-white">Riepilogo Premio <span id="card-title-month">Novembre 2026</span></h2>
                         </div>
-                        <div>
-                            <h2 class="font-bold text-sm text-slate-900">Parametri KPI 1 &amp; KPI 3</h2>
-                            <p id="kpi1-month-subtitle" class="text-[11px] text-slate-500">Regolarità servizio / fascia km del mese attivo e incidentalità</p>
+                        <div class="text-right shrink-0">
+                            <span class="text-[10px] uppercase tracking-wider text-blue-200 block">Totale Mese</span>
+                            <span id="card-totale-mese" class="text-2xl sm:text-3xl font-black text-cotral-gold tracking-tight">0,00 €</span>
                         </div>
                     </div>
-                    <button type="button" onclick="openModal('modal-tabella')" class="text-xs font-bold text-cotral-royal hover:underline">Tabella KPI</button>
-                </div>
-                <div class="p-4 space-y-3.5">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="kpi1-card-title" class="text-xs font-bold text-slate-800">KPI 1 • Regolarità Servizio / Fascia Km</span>
-                            <span id="badge-kpi1" class="text-xs font-extrabold bg-cotral-royal text-white px-2.5 py-0.5 rounded-full shrink-0">50 €</span>
+
+                    <div class="bg-cotral-darkbanner rounded-2xl p-3.5 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-semibold text-blue-100">Avanzamento Turni Utili (22: KPI 1+3 • ≥23: completo)</span>
+                            <span id="card-turni-progress-label" class="font-extrabold text-cotral-gold">0 / 25</span>
                         </div>
+                        <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden relative">
+                            <div id="card-turni-progress-bar" class="bg-cotral-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-blue-200 font-medium">
+                            <span>0</span><span>22 (KPI 1+3)</span><span>23 (+45€)</span><span>24 (+60€)</span><span>25+ (+85€)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-blue-100">Turni Utili / Lav. Eff.</span>
+                                <span id="card-turni-badge" class="bg-cotral-royal text-[11px] font-extrabold text-cotral-gold px-2 py-0.5 rounded-lg">0 / 0</span>
+                            </div>
+                            <span id="card-fascia-turni" class="text-sm font-extrabold text-white mt-1.5">Fascia 4 (0 €)</span>
+                        </div>
+                        <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-blue-100">Saldo vs 06:31</span>
+                                <span id="card-moltiplicatore" class="bg-cotral-gold text-cotral-header text-[11px] font-black px-2 py-0.5 rounded-lg">0.0x</span>
+                            </div>
+                            <span id="card-bilancio-ore" class="text-base sm:text-lg font-extrabold text-white mt-1">In pari (0h 00m)</span>
+                            <span id="card-bilancio-sub" class="text-[10px] text-blue-200 leading-tight mt-0.5">Turno + Straordinario in pari con 06:31</span>
+                        </div>
+                        <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
+                            <span class="text-[11px] font-medium text-blue-100">Regolarità / Km (KPI 1)</span>
+                            <span id="card-fascia-reg" class="text-sm font-extrabold text-white mt-1.5">Fascia 1 (+50 €)</span>
+                        </div>
+                        <div class="bg-cotral-card rounded-2xl p-3 border border-white/10 flex flex-col justify-between">
+                            <span class="text-[11px] font-medium text-blue-100">Evitato Sinistri (KPI 3)</span>
+                            <span id="card-indennita-note" class="text-sm font-extrabold text-emerald-300 mt-1.5">Bonus +30,00 €</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/5 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-white block">Cumulo Assenze</span>
+                                <span id="card-cumulo-sub" class="text-[10px] text-blue-200">Max 3 gg consentiti</span>
+                            </div>
+                            <span id="card-cumulo-val" class="text-base font-extrabold text-white shrink-0">0 / 3</span>
+                        </div>
+                        <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/5 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-white block">Malattia (ev. / gg)</span>
+                                <span id="card-malattia-sub" class="text-[10px] text-blue-200">Max 1 ev. • &lt;4 gg</span>
+                            </div>
+                            <span id="card-malattia-val" class="text-base font-extrabold text-white shrink-0">0/1 • 0g</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cotral-darkbanner rounded-2xl px-3.5 py-2.5 border border-white/10 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-cotral-gold block">Bonus Semestrale Live</span>
+                            <span class="text-xs font-semibold text-white">Welfare: <strong id="card-live-welfare-turni">0 / 139</strong> • Festivi: <strong id="card-live-festivi">0</strong></span>
+                        </div>
+                        <span id="card-live-sem-euro" class="text-base font-extrabold text-cotral-gold shrink-0">0,00 €</span>
+                    </div>
+
+                    <div id="card-warning-box" class="hidden bg-amber-500/20 border border-amber-300/40 rounded-2xl p-3 text-xs text-amber-100 space-y-1">
+                        <div class="flex items-center gap-1.5 font-bold text-cotral-gold">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                            <span id="card-warning-title">Premio mensile non ancora maturato</span>
+                        </div>
+                        <ul id="card-warning-list" class="list-disc list-inside text-[11px] space-y-0.5 text-blue-50"></ul>
+                    </div>
+                </div>
+
+                <!-- ANDAMENTO TRIMESTRE -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                        <div>
+                            <span id="quick-trim-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-cotral-royal block">2° TRIMESTRE • NOV – GEN</span>
+                            <h2 class="font-bold text-sm text-slate-900">Andamento Trimestre</h2>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] font-bold uppercase text-slate-400 block">Totale Trimestre</span>
+                            <span id="quick-trim-sum" class="text-base sm:text-lg font-extrabold text-cotral-royal">0,00 €</span>
+                        </div>
+                    </div>
+                    <div id="quick-trim-month-cards" class="p-3 grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <!-- DIARIO GIORNALIERO -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-4 py-4 border-b border-slate-100 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-2xl bg-blue-50 text-cotral-royal flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-sm sm:text-base text-slate-900">Diario Giornaliero</h2>
+                                <p class="text-[11px] text-slate-500">Turno + Straordinario confrontati con <strong>06:31</strong> • solo Positivo / Negativo / In pari</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-0.5">
+                            <button type="button" onclick="fillWorkdaysWithShifts()" class="flex-1 bg-cotral-royal hover:bg-cotral-header text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                                <span>Compila tutti i feriali (Lun–Ven)</span>
+                            </button>
+                            <button type="button" onclick="clearCurrentMonthCalendar()" title="Svuota tutto il mese" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>Svuota</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="monthly-rows-container" class="divide-y divide-slate-200/80"></div>
+                </div>
+
+                <!-- PARAMETRI KPI 1 & KPI 3 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-blue-50 text-cotral-royal flex items-center justify-center">
+                                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-sm text-slate-900">Parametri KPI 1 &amp; KPI 3</h2>
+                                <p id="kpi1-month-subtitle" class="text-[11px] text-slate-500">Regolarità servizio / fascia km del mese attivo e incidentalità</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openModal('modal-tabella')" class="text-xs font-bold text-cotral-royal hover:underline">Tabella KPI</button>
+                    </div>
+                    <div class="p-4 space-y-3.5">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="kpi1-card-title" class="text-xs font-bold text-slate-800">KPI 1 • Regolarità Servizio / Fascia Km</span>
+                                <span id="badge-kpi1" class="text-xs font-extrabold bg-cotral-royal text-white px-2.5 py-0.5 rounded-full shrink-0">50 €</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="kpi1-percent" class="text-[11px] font-semibold text-slate-500 block mb-1">Percentuale (%)</label>
+                                    <input type="number" id="kpi1-percent" step="0.01" min="0" max="105" value="100.00" oninput="onKpi1PercentChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="kpi1-fascia" class="text-[11px] font-semibold text-slate-500 block mb-1">Fascia</label>
+                                    <select id="kpi1-fascia" onchange="onKpi1FasciaChange()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                        <option value="1" selected>Fascia 1: ≥ 100% (50 €)</option>
+                                        <option value="2">Fascia 2: 99,00-99,99% (30 €)</option>
+                                        <option value="3">Fascia 3: 98,00-98,99% (10 €)</option>
+                                        <option value="4">Fascia 4: &lt; 98,00% (0 €)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="kpi3-select" class="text-xs font-bold text-slate-800">KPI 3 • Incidentalità &amp; Evitato Sinistri</label>
+                                <span id="badge-kpi3" class="text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full shrink-0">+ 30 €</span>
+                            </div>
+                            <select id="kpi3-select" onchange="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                <option value="1" selected>Nessun sinistro con colpa (+ 30 €)</option>
+                                <option value="2">1 sinistro passivo &le; 3.500 € (- 20%)</option>
+                                <option value="3">1 sinistro &gt; 3.500 € e &le; 5.000 € (- 50%)</option>
+                                <option value="4">1 sinistro &gt; 5.000 € e &le; 7.000 € (- 80%)</option>
+                                <option value="5">1 sinistro passivo &gt; 7.000 € (- 100%)</option>
+                            </select>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold text-slate-800 block">Moltiplicatore Mese (KPI 2 × 2bis)</span>
+                                <span id="kpi2-month-summary" class="text-[11px] text-slate-600 font-semibold block truncate mt-0.5">Fascia 4 (&lt;23) • Moltiplicatore 0,0x</span>
+                            </div>
+                            <span id="badge-kpi2-tot" class="text-xs font-extrabold bg-cotral-royal text-white px-3 py-1 rounded-full shrink-0">0,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FERIE & BUONI PASTO -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="palm-tree" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="font-bold text-sm text-slate-900">Ferie &amp; Buoni Pasto</h2>
+                                <p id="ferie-subtitle" class="text-[11px] text-slate-500 truncate">FIFO anno prec. → corr. • Buoni 7 €/g</p>
+                            </div>
+                        </div>
+                        <span id="ferie-year-pill" class="text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">2026</span>
+                    </div>
+
+                    <div class="p-3.5 space-y-3">
+                        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+                            <div class="grid grid-cols-5 bg-slate-100 border-b border-slate-200 text-[10px] font-bold text-slate-700 text-center">
+                                <div class="py-1.5 px-0.5">Res.<br>prec.</div>
+                                <div class="py-1.5 px-0.5">God.<br>prec.</div>
+                                <div class="py-1.5 px-0.5">Mat.<br>corr.</div>
+                                <div class="py-1.5 px-0.5">God.<br>corr.</div>
+                                <div class="py-1.5 px-0.5 bg-blue-50/80 text-cotral-royal">Saldo<br>tot.</div>
+                            </div>
+                            <div class="grid grid-cols-5 items-center text-center">
+                                <div class="p-1.5">
+                                    <input type="number" id="ferie-res-prec" min="0" step="1" value="0" oninput="onFerieBaseChange('residuoPrec', this.value)" class="w-full max-w-[52px] mx-auto text-center rounded-lg border border-slate-300 bg-slate-50 py-1 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                </div>
+                                <div class="p-1.5 text-sm font-bold text-slate-700" id="ferie-god-prec">0</div>
+                                <div class="p-1.5">
+                                    <input type="number" id="ferie-mat-corr" min="0" step="1" value="26" oninput="onFerieBaseChange('maturatoCorr', this.value)" class="w-full max-w-[52px] mx-auto text-center rounded-lg border border-slate-300 bg-slate-50 py-1 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                </div>
+                                <div class="p-1.5 text-sm font-bold text-slate-700" id="ferie-god-corr">0</div>
+                                <div class="p-1.5 h-full flex items-center justify-center bg-blue-50/60 text-base font-black text-cotral-royal" id="ferie-saldo-tot">26</div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border border-amber-200/80 bg-amber-50/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-xs font-extrabold text-slate-900 block">Buoni Pasto (Mese attivo)</span>
+                                <span class="text-[10px] text-slate-600 block truncate" id="bp-month-label">Totale mese attivo (7,00 € × gg lav.)</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-xs font-extrabold text-amber-900 bg-amber-100/90 px-2 py-1 rounded-lg" id="bp-count-cell">0 buoni</span>
+                                <span class="text-xs font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-1 rounded-lg" id="bp-euro-cell">0,00 €</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[10px] text-slate-500 leading-snug">
+- <strong>Ferie:</strong> scala sempre prima dal <em>Res. prec.</em> e poi dal <em>Mat. corr.</em>, accumulando il residuo di anno in anno.<br>
+- <strong>Buoni pasto:</strong> 1 buono (<strong>7,00 €</strong>) per ogni giorno lavorato nel mese attivo; si azzera al cambio mese.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TRIMESTRE & SEMESTRALE -->
+            <section id="view-semestrale" class="app-view hidden space-y-5">
+                <div class="bg-cotral-royal text-white rounded-3xl p-5 shadow-lg space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span id="sem-trim-tag" class="text-[11px] font-bold uppercase tracking-wider text-cotral-gold">2° TRIMESTRE (NOV – GEN)</span>
+                            <h2 class="text-lg font-extrabold mt-0.5">Somma Trimestre &amp; Welfare</h2>
+                            <p id="sem-period-label" class="text-xs text-blue-200 mt-0.5">Novembre 2026 – Gennaio 2027</p>
+                        </div>
+                        <span id="trim-sum-hero" class="text-2xl font-extrabold text-cotral-gold">0,00 €</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-cotral-card rounded-2xl p-3.5 border border-white/10">
+                            <span class="text-xs text-blue-100 block">Credito Welfare (&ge;139)</span>
+                            <span id="kpi4-welfare-badge" class="text-xl font-extrabold text-white mt-1 block">0,00 €</span>
+                            <span id="kpi4-welfare-sub" class="text-[11px] text-blue-200 mt-0.5 block">0 / 139 turni</span>
+                        </div>
+                        <div class="bg-cotral-card rounded-2xl p-3.5 border border-white/10">
+                            <span class="text-xs text-blue-100 block">Domeniche &amp; Festivi</span>
+                            <span id="kpi4-festivi-badge" class="text-xl font-extrabold text-cotral-gold mt-1 block">0,00 €</span>
+                            <span id="kpi4-festivi-sub" class="text-[11px] text-blue-200 mt-0.5 block">0 coperti</span>
+                        </div>
+                    </div>
+                    <div class="bg-cotral-darkbanner rounded-2xl p-3.5 border border-white/10 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-semibold text-blue-100">Avanzamento Soglia Welfare (400 €)</span>
+                            <span id="kpi4-progress-text" class="font-extrabold text-cotral-gold">0 / 139 (0%)</span>
+                        </div>
+                        <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden">
+                            <div id="kpi4-progress-bar" class="bg-cotral-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <p id="kpi4-missing-hint" class="text-[11px] text-blue-200">Mancano 139 turni utili per sbloccare i 400 € di Credito Welfare.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 id="trim-table-title" class="font-bold text-sm text-slate-900">Mese per Mese • 2° Trimestre (Nov – Gen)</h3>
+                            <p class="text-[11px] text-slate-500">Tocca un mese per aprirlo subito nel diario giornaliero</p>
+                        </div>
+                        <span id="badge-kpi4" class="text-xs font-extrabold bg-blue-50 text-cotral-royal px-2.5 py-1 rounded-full">0,00 €</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                    <th class="p-3">Mese</th><th class="p-3 text-center">Turni</th><th class="p-3 text-center">Fascia Km</th><th class="p-3 text-center">Saldo vs 06:31</th><th class="p-3 text-center">Stato</th><th class="p-3 text-right">Premio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sem-breakdown-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot class="bg-blue-50/80 font-extrabold text-slate-900 border-t-2 border-cotral-royal/30">
+                                <tr>
+                                    <td class="p-3 text-cotral-royal">Somma Trimestre</td>
+                                    <td class="p-3 text-center text-cotral-royal" id="sem-tot-turni-col">0</td>
+                                    <td class="p-3 text-center text-slate-600">—</td>
+                                    <td class="p-3 text-center text-slate-700" id="sem-tot-ore-col">In pari (0h 00m)</td>
+                                    <td class="p-3 text-center text-emerald-700" id="sem-tot-fest-col">0 dom/f</td>
+                                    <td class="p-3 text-right text-sm text-cotral-royal" id="sem-tot-euro-col">0,00 €</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Scaglioni Domeniche e Festivi</h3>
+                            <p class="text-[11px] text-slate-500">Si aggiorna automaticamente ogni volta che segni una domenica o festività lavorata</p>
+                        </div>
+                        <span id="sem-festivi-pill" class="text-xs font-extrabold bg-blue-50 text-cotral-royal px-2.5 py-1 rounded-full">0 gg</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]">
+                        <div id="fest-box-0" class="p-2.5 rounded-xl border-2 border-cotral-royal bg-blue-50 font-bold"><div class="text-cotral-royal">&lt; 6</div><div class="font-extrabold text-cotral-royal">0 €</div></div>
+                        <div id="fest-box-1" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">6-8</div><div class="font-bold text-slate-800">40 €</div></div>
+                        <div id="fest-box-2" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">9-10</div><div class="font-bold text-slate-800">60 €</div></div>
+                        <div id="fest-box-3" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">11-12</div><div class="font-bold text-slate-800">80 €</div></div>
+                        <div id="fest-box-4" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">&ge; 13</div><div class="font-bold text-slate-800">100 €</div></div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <span class="text-xs font-bold text-slate-700 block">Integrazione mesi pregressi non compilati (opzionale)</span>
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
-                                <label for="kpi1-percent" class="text-[11px] font-semibold text-slate-500 block mb-1">Percentuale (%)</label>
-                                <input type="number" id="kpi1-percent" step="0.01" min="0" max="105" value="100.00" oninput="onKpi1PercentChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                                <label for="sem-offset-turni" class="text-[11px] text-slate-500 block mb-1">+ Turni utili pregressi</label>
+                                <input type="number" id="sem-offset-turni" min="0" max="180" value="0" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
                             </div>
                             <div>
-                                <label for="kpi1-fascia" class="text-[11px] font-semibold text-slate-500 block mb-1">Fascia</label>
-                                <select id="kpi1-fascia" onchange="onKpi1FasciaChange()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
-                                    <option value="1" selected>Fascia 1: ≥ 100% (50 €)</option>
-                                    <option value="2">Fascia 2: 99,00-99,99% (30 €)</option>
-                                    <option value="3">Fascia 3: 98,00-98,99% (10 €)</option>
-                                    <option value="4">Fascia 4: &lt; 98,00% (0 €)</option>
-                                </select>
+                                <label for="sem-offset-festivi" class="text-[11px] text-slate-500 block mb-1">+ Dom./Festivi pregressi</label>
+                                <input type="number" id="sem-offset-festivi" min="0" max="40" value="0" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
                             </div>
                         </div>
                     </div>
-
-                    <!-- KPI 3 A TENDINA COMPATTO -->
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <label for="kpi3-select" class="text-xs font-bold text-slate-800">KPI 3 • Incidentalità &amp; Evitato Sinistri</label>
-                            <span id="badge-kpi3" class="text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full shrink-0">+ 30 €</span>
-                        </div>
-                        <select id="kpi3-select" onchange="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
-                            <option value="1" selected>Nessun sinistro con colpa (+ 30 €)</option>
-                            <option value="2">1 sinistro passivo &le; 3.500 € (- 20%)</option>
-                            <option value="3">1 sinistro &gt; 3.500 € e &le; 5.000 € (- 50%)</option>
-                            <option value="4">1 sinistro &gt; 5.000 € e &le; 7.000 € (- 80%)</option>
-                            <option value="5">1 sinistro passivo &gt; 7.000 € (- 100%)</option>
-                        </select>
-                    </div>
-
-                    <!-- MOLTIPLICATORE KPI 2 × 2bis: SOLO VALORE DEL MESE ATTIVO -->
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <span class="text-xs font-bold text-slate-800 block">Moltiplicatore Mese (KPI 2 × 2bis)</span>
-                            <span id="kpi2-month-summary" class="text-[11px] text-slate-600 font-semibold block truncate mt-0.5">Fascia 4 (&lt;23) • Moltiplicatore 0,0x</span>
-                        </div>
-                        <span id="badge-kpi2-tot" class="text-xs font-extrabold bg-cotral-royal text-white px-3 py-1 rounded-full shrink-0">0,00 €</span>
-                    </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- FERIE & BUONI PASTO: OTTIMIZZATO PER SMARTPHONE (SENZA SCROLL ORIZZONTALE) -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="palm-tree" class="w-4 h-4"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h2 class="font-bold text-sm text-slate-900">Ferie &amp; Buoni Pasto</h2>
-                            <p id="ferie-subtitle" class="text-[11px] text-slate-500 truncate">FIFO anno prec. → corr. • Buoni 7 €/g</p>
-                        </div>
+            <!-- TAB 3: REQUISITI & BACKUP -->
+            <section id="view-impostazioni" class="app-view hidden space-y-3">
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+                    <div class="bg-cotral-header text-white px-3.5 py-2 flex items-center justify-between">
+                        <h2 class="font-bold text-xs">Requisiti Aziendali di Accesso</h2>
+                        <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">COTRAL</span>
                     </div>
-                    <span id="ferie-year-pill" class="text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">2026</span>
-                </div>
-
-                <div class="p-3.5 space-y-3">
-                    <!-- GRIGLIA FERIE 5 COLONNE (TUTTA VISIBILE SU CELLULARE) -->
-                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-                        <div class="grid grid-cols-5 bg-slate-100 border-b border-slate-200 text-[10px] font-bold text-slate-700 text-center">
-                            <div class="py-1.5 px-0.5">Res.<br>prec.</div>
-                            <div class="py-1.5 px-0.5">God.<br>prec.</div>
-                            <div class="py-1.5 px-0.5">Mat.<br>corr.</div>
-                            <div class="py-1.5 px-0.5">God.<br>corr.</div>
-                            <div class="py-1.5 px-0.5 bg-blue-50/80 text-cotral-royal">Saldo<br>tot.</div>
-                        </div>
-                        <div class="grid grid-cols-5 items-center text-center">
-                            <div class="p-1.5">
-                                <input type="number" id="ferie-res-prec" min="0" step="1" value="0" oninput="onFerieBaseChange('residuoPrec', this.value)" class="w-full max-w-[52px] mx-auto text-center rounded-lg border border-slate-300 bg-slate-50 py-1 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                    <div class="p-2.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase text-cotral-royal block leading-none">Annuale</span>
+                                <h3 class="font-bold text-slate-900 text-[11px] leading-tight mt-0.5">Risultato d'esercizio positivo anno precedente</h3>
                             </div>
-                            <div class="p-1.5 text-sm font-bold text-slate-700" id="ferie-god-prec">0</div>
-                            <div class="p-1.5">
-                                <input type="number" id="ferie-mat-corr" min="0" step="1" value="26" oninput="onFerieBaseChange('maturatoCorr', this.value)" class="w-full max-w-[52px] mx-auto text-center rounded-lg border border-slate-300 bg-slate-50 py-1 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                            <label class="inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="req-annuale" checked onchange="calculateAll()" class="sr-only peer">
+                                <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                                <span id="lbl-req-annuale" class="ms-1.5 text-[11px] font-extrabold text-emerald-700">SÌ</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase text-cotral-royal block leading-none">Trimestrale</span>
+                                <h3 class="font-bold text-slate-900 text-[11px] leading-tight mt-0.5">Obiettivi trimestrali aziendali raggiunti</h3>
+                                <p class="text-[10px] text-slate-500 leading-tight mt-0.5">Vett_km, Ricavi Traffico COTRAL (€) e Ricavi Diretti.</p>
                             </div>
-                            <div class="p-1.5 text-sm font-bold text-slate-700" id="ferie-god-corr">0</div>
-                            <div class="p-1.5 h-full flex items-center justify-center bg-blue-50/60 text-base font-black text-cotral-royal" id="ferie-saldo-tot">26</div>
-                        </div>
-                    </div>
-
-                    <!-- RIQUADRO BUONI PASTO DEL MESE -->
-                    <div class="rounded-2xl border border-amber-200/80 bg-amber-50/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-xs font-extrabold text-slate-900 block">Buoni Pasto (Mese attivo)</span>
-                            <span class="text-[10px] text-slate-600 block truncate" id="bp-month-label">Totale mese attivo (7,00 € × gg lav.)</span>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-xs font-extrabold text-amber-900 bg-amber-100/90 px-2 py-1 rounded-lg" id="bp-count-cell">0 buoni</span>
-                            <span class="text-xs font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-1 rounded-lg" id="bp-euro-cell">0,00 €</span>
-                        </div>
-                    </div>
-
-                    <p class="text-[10px] text-slate-500 leading-snug">
-                        • <strong>Ferie:</strong> scala sempre prima dal <em>Res. prec.</em> e poi dal <em>Mat. corr.</em>, accumulando il residuo di anno in anno.<br>
-                        • <strong>Buoni pasto:</strong> 1 buono (<strong>7,00 €</strong>) per ogni giorno lavorato nel mese attivo; si azzera al cambio mese.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 2: TRIMESTRE & SEMESTRALE -->
-        <section id="view-semestrale" class="app-view hidden space-y-5">
-            <div class="bg-cotral-royal text-white rounded-3xl p-5 shadow-lg space-y-4">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <span id="sem-trim-tag" class="text-[11px] font-bold uppercase tracking-wider text-cotral-gold">2° TRIMESTRE (NOV – GEN)</span>
-                        <h2 class="text-lg font-extrabold mt-0.5">Somma Trimestre &amp; Welfare</h2>
-                        <p id="sem-period-label" class="text-xs text-blue-200 mt-0.5">Novembre 2026 – Gennaio 2027</p>
-                    </div>
-                    <span id="trim-sum-hero" class="text-2xl font-extrabold text-cotral-gold">0,00 €</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-cotral-card rounded-2xl p-3.5 border border-white/10">
-                        <span class="text-xs text-blue-100 block">Credito Welfare (&ge;139)</span>
-                        <span id="kpi4-welfare-badge" class="text-xl font-extrabold text-white mt-1 block">0,00 €</span>
-                        <span id="kpi4-welfare-sub" class="text-[11px] text-blue-200 mt-0.5 block">0 / 139 turni</span>
-                    </div>
-                    <div class="bg-cotral-card rounded-2xl p-3.5 border border-white/10">
-                        <span class="text-xs text-blue-100 block">Domeniche &amp; Festivi</span>
-                        <span id="kpi4-festivi-badge" class="text-xl font-extrabold text-cotral-gold mt-1 block">0,00 €</span>
-                        <span id="kpi4-festivi-sub" class="text-[11px] text-blue-200 mt-0.5 block">0 coperti</span>
-                    </div>
-                </div>
-                <div class="bg-cotral-darkbanner rounded-2xl p-3.5 border border-white/10 space-y-2">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-semibold text-blue-100">Avanzamento Soglia Welfare (400 €)</span>
-                        <span id="kpi4-progress-text" class="font-extrabold text-cotral-gold">0 / 139 (0%)</span>
-                    </div>
-                    <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden">
-                        <div id="kpi4-progress-bar" class="bg-cotral-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                    <p id="kpi4-missing-hint" class="text-[11px] text-blue-200">Mancano 139 turni utili per sbloccare i 400 € di Credito Welfare.</p>
-                </div>
-            </div>
-
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-                    <div>
-                        <h3 id="trim-table-title" class="font-bold text-sm text-slate-900">Mese per Mese • 2° Trimestre (Nov – Gen)</h3>
-                        <p class="text-[11px] text-slate-500">Tocca un mese per aprirlo subito nel diario giornaliero</p>
-                    </div>
-                    <span id="badge-kpi4" class="text-xs font-extrabold bg-blue-50 text-cotral-royal px-2.5 py-1 rounded-full">0,00 €</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-xs text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                                <th class="p-3">Mese</th><th class="p-3 text-center">Turni</th><th class="p-3 text-center">Fascia Km</th><th class="p-3 text-center">Saldo vs 06:31</th><th class="p-3 text-center">Stato</th><th class="p-3 text-right">Premio</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sem-breakdown-body" class="divide-y divide-slate-200"></tbody>
-                        <tfoot class="bg-blue-50/80 font-extrabold text-slate-900 border-t-2 border-cotral-royal/30">
-                            <tr>
-                                <td class="p-3 text-cotral-royal">Somma Trimestre</td>
-                                <td class="p-3 text-center text-cotral-royal" id="sem-tot-turni-col">0</td>
-                                <td class="p-3 text-center text-slate-600">—</td>
-                                <td class="p-3 text-center text-slate-700" id="sem-tot-ore-col">In pari (0h 00m)</td>
-                                <td class="p-3 text-center text-emerald-700" id="sem-tot-fest-col">0 dom/f</td>
-                                <td class="p-3 text-right text-sm text-cotral-royal" id="sem-tot-euro-col">0,00 €</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/90 p-5 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-sm font-bold text-slate-900">Scaglioni Domeniche e Festivi</h3>
-                        <p class="text-[11px] text-slate-500">Si aggiorna automaticamente ogni volta che segni una domenica o festività lavorata</p>
-                    </div>
-                    <span id="sem-festivi-pill" class="text-xs font-extrabold bg-blue-50 text-cotral-royal px-2.5 py-1 rounded-full">0 gg</span>
-                </div>
-                <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]">
-                    <div id="fest-box-0" class="p-2.5 rounded-xl border-2 border-cotral-royal bg-blue-50 font-bold"><div class="text-cotral-royal">&lt; 6</div><div class="font-extrabold text-cotral-royal">0 €</div></div>
-                    <div id="fest-box-1" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">6-8</div><div class="font-bold text-slate-800">40 €</div></div>
-                    <div id="fest-box-2" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">9-10</div><div class="font-bold text-slate-800">60 €</div></div>
-                    <div id="fest-box-3" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">11-12</div><div class="font-bold text-slate-800">80 €</div></div>
-                    <div id="fest-box-4" class="p-2.5 rounded-xl border border-slate-200 bg-white"><div class="text-slate-500">&ge; 13</div><div class="font-bold text-slate-800">100 €</div></div>
-                </div>
-                <div class="pt-3 border-t border-slate-100 space-y-2">
-                    <span class="text-xs font-bold text-slate-700 block">Integrazione mesi pregressi non compilati (opzionale)</span>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label for="sem-offset-turni" class="text-[11px] text-slate-500 block mb-1">+ Turni utili pregressi</label>
-                            <input type="number" id="sem-offset-turni" min="0" max="180" value="0" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="sem-offset-festivi" class="text-[11px] text-slate-500 block mb-1">+ Dom./Festivi pregressi</label>
-                            <input type="number" id="sem-offset-festivi" min="0" max="40" value="0" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-cotral-royal focus:outline-none">
+                            <label class="inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="req-trimestrale" checked onchange="calculateAll()" class="sr-only peer">
+                                <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                                <span id="lbl-req-trimestrale" class="ms-1.5 text-[11px] font-extrabold text-emerald-700">SÌ</span>
+                            </label>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- TAB 3: REQUISITI & BACKUP -->
-        <section id="view-impostazioni" class="app-view hidden space-y-3">
-            <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
-                <div class="bg-cotral-header text-white px-3.5 py-2 flex items-center justify-between">
-                    <h2 class="font-bold text-xs">Requisiti Aziendali di Accesso</h2>
-                    <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">COTRAL</span>
-                </div>
-                <div class="p-2.5 space-y-2">
-                    <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div class="min-w-0">
-                            <span class="text-[9px] font-bold uppercase text-cotral-royal block leading-none">Annuale</span>
-                            <h3 class="font-bold text-slate-900 text-[11px] leading-tight mt-0.5">Risultato d'esercizio positivo anno precedente</h3>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+                    <div class="bg-red-800 text-white px-3.5 py-2 flex items-center justify-between">
+                        <h2 class="font-bold text-xs">Verifiche Disciplinari &amp; Diario</h2>
+                        <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">Auto</span>
+                    </div>
+                    <div class="p-2.5 space-y-2">
+                        <div class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
+                            <span class="text-[11px] font-bold text-slate-800 block leading-tight">Malattia (nuova regola 4 giorni)</span>
+                            <p class="text-[10px] text-slate-500 leading-snug">In tutti i mesi, anche con cumulo assenze fino a 4 giorni nei mesi di 31 giorni, se si raggiungono <strong>4 o più giorni di malattia</strong> si è esclusi dal premio.</p>
                         </div>
-                        <label class="inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="req-annuale" checked onchange="calculateAll()" class="sr-only peer">
-                            <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
-                            <span id="lbl-req-annuale" class="ms-1.5 text-[11px] font-extrabold text-emerald-700">SÌ</span>
-                        </label>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div class="min-w-0">
-                            <span class="text-[9px] font-bold uppercase text-cotral-royal block leading-none">Trimestrale</span>
-                            <h3 class="font-bold text-slate-900 text-[11px] leading-tight mt-0.5">Obiettivi trimestrali aziendali raggiunti</h3>
-                            <p class="text-[10px] text-slate-500 leading-tight mt-0.5">Vett_km, Ricavi Traffico COTRAL (€) e Ricavi Diretti.</p>
+                        <div class="px-2.5 py-2 rounded-xl bg-blue-50/70 border border-blue-200 text-[11px] text-slate-700 space-y-0.5">
+                            <p class="font-bold text-cotral-header text-[10px] leading-tight">Conteggi automatici dal diario del mese:</p>
+                            <p id="settings-auto-summary" class="text-[10px] leading-snug">Lavoro effettivo: 0 gg • Turni utili: 0 • Malattia: 0 gg (0 ev.) • Cumulo assenze: 0 / 3</p>
                         </div>
-                        <label class="inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="req-trimestrale" checked onchange="calculateAll()" class="sr-only peer">
-                            <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
-                            <span id="lbl-req-trimestrale" class="ms-1.5 text-[11px] font-extrabold text-emerald-700">SÌ</span>
-                        </label>
                     </div>
                 </div>
-            </div>
 
-            <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
-                <div class="bg-red-800 text-white px-3.5 py-2 flex items-center justify-between">
-                    <h2 class="font-bold text-xs">Verifiche Disciplinari &amp; Diario</h2>
-                    <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">Auto</span>
-                </div>
-                <div class="p-2.5 space-y-2">
-                    <div class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
-                        <span class="text-[11px] font-bold text-slate-800 block leading-tight">Malattia (nuova regola 4 giorni)</span>
-                        <p class="text-[10px] text-slate-500 leading-snug">In tutti i mesi, anche con cumulo assenze fino a 4 giorni nei mesi di 31 giorni, se si raggiungono <strong>4 o più giorni di malattia</strong> si è esclusi dal premio.</p>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-3.5 py-2 flex items-center justify-between">
+                        <h2 class="font-bold text-xs">Salvataggio Dati sul Telefonino</h2>
+                        <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">Backup</span>
                     </div>
-                    <div class="px-2.5 py-2 rounded-xl bg-blue-50/70 border border-blue-200 text-[11px] text-slate-700 space-y-0.5">
-                        <p class="font-bold text-cotral-header text-[10px] leading-tight">Conteggi automatici dal diario del mese:</p>
-                        <p id="settings-auto-summary" class="text-[10px] leading-snug">Lavoro effettivo: 0 gg • Turni utili: 0 • Malattia: 0 gg (0 ev.) • Cumulo assenze: 0 / 3</p>
+                    <div class="p-2.5 space-y-2">
+                        <p class="text-[10px] text-slate-600 leading-snug">Scarica una copia di tutti i turni inseriti sul telefono oppure ricarica un file di backup salvato in precedenza.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="downloadBackupData()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Scarica Dati</span>
+                            </button>
+                            <button type="button" onclick="triggerImportBackup()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Ripristina Dati</span>
+                            </button>
+                        </div>
+                        <input type="file" id="import-backup-input" accept=".json,application/json" onchange="handleImportBackupFile(event)" class="hidden">
                     </div>
                 </div>
-            </div>
 
-            <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
-                <div class="bg-slate-800 text-white px-3.5 py-2 flex items-center justify-between">
-                    <h2 class="font-bold text-xs">Salvataggio Dati sul Telefonino</h2>
-                    <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-semibold">Backup</span>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="openModal('modal-tabella')" class="bg-cotral-royal hover:bg-cotral-header text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i><span>Tabella Ufficiale</span>
+                    </button>
+                    <button type="button" onclick="resetAll()" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset Dati</span>
+                    </button>
                 </div>
-                <div class="p-2.5 space-y-2">
-                    <p class="text-[10px] text-slate-600 leading-snug">Scarica una copia di tutti i turni inseriti sul telefono oppure ricarica un file di backup salvato in precedenza.</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="downloadBackupData()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Scarica Dati</span>
-                        </button>
-                        <button type="button" onclick="triggerImportBackup()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Ripristina Dati</span>
-                        </button>
-                    </div>
-                    <input type="file" id="import-backup-input" accept=".json,application/json" onchange="handleImportBackupFile(event)" class="hidden">
-                </div>
-            </div>
+            </section>
 
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="openModal('modal-tabella')" class="bg-cotral-royal hover:bg-cotral-header text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
-                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i><span>Tabella Ufficiale</span>
+        </main>
+
+        <footer class="max-w-xl w-full mx-auto px-4 pt-6 pb-24 text-center relative z-10">
+            <div class="border-t border-slate-200/80 pt-3 space-y-0.5 text-[10px] text-slate-500">
+                <p class="font-semibold text-slate-600">By Davide Maggiacomo</p>
+                <p>Versione 2.5 • Ultimo aggiornamento 16 dicembre 2026</p>
+            </div>
+        </footer>
+
+        <nav aria-label="Navigazione principale" class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] z-40">
+            <div class="max-w-xl mx-auto grid grid-cols-3 h-16">
+                <button type="button" onclick="switchAppView('view-giornaliero')" id="nav-view-giornaliero" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-cotral-royal font-bold transition">
+                    <i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[11px]">Diario Mese</span>
                 </button>
-                <button type="button" onclick="resetAll()" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset Dati</span>
+                <button type="button" onclick="switchAppView('view-semestrale')" id="nav-view-semestrale" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 font-semibold transition">
+                    <i data-lucide="award" class="w-5 h-5"></i><span class="text-[11px]">Trimestre &amp; Sem.</span>
+                </button>
+                <button type="button" onclick="switchAppView('view-impostazioni')" id="nav-view-impostazioni" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 font-semibold transition">
+                    <i data-lucide="settings" class="w-5 h-5"></i><span class="text-[11px]">Requisiti</span>
                 </button>
             </div>
-        </section>
-
-    </main>
-
-    <footer class="max-w-xl w-full mx-auto px-4 pt-6 pb-24 text-center relative z-10">
-        <div class="border-t border-slate-200/80 pt-3 space-y-0.5 text-[10px] text-slate-500">
-            <p class="font-semibold text-slate-600">By Davide Maggiacomo</p>
-            <p>Versione 2.5 • Ultimo aggiornamento 16 dicembre 2026</p>
-        </div>
-    </footer>
-
-    <nav aria-label="Navigazione principale" class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] z-40">
-        <div class="max-w-xl mx-auto grid grid-cols-3 h-16">
-            <button type="button" onclick="switchAppView('view-giornaliero')" id="nav-view-giornaliero" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-cotral-royal font-bold transition">
-                <i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[11px]">Diario Mese</span>
-            </button>
-            <button type="button" onclick="switchAppView('view-semestrale')" id="nav-view-semestrale" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 font-semibold transition">
-                <i data-lucide="award" class="w-5 h-5"></i><span class="text-[11px]">Trimestre &amp; Sem.</span>
-            </button>
-            <button type="button" onclick="switchAppView('view-impostazioni')" id="nav-view-impostazioni" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 font-semibold transition">
-                <i data-lucide="settings" class="w-5 h-5"></i><span class="text-[11px]">Requisiti</span>
-            </button>
-        </div>
-    </nav>
+        </nav>
+    </div>
 
     <!-- MODALE GUIDA -->
     <div id="modal-guida" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -643,6 +674,7 @@
         let selectedMonth = 10;
         let selectedTrimestre = 2;
         let expandedDay = null;
+        let appInitialized = false;
 
         function getMonthKey(y, m) { return `${y}-${m}`; }
         function getFasciaFromPercent(pct) { if (pct >= 100) return "1"; if (pct >= 99) return "2"; if (pct >= 98) return "3"; return "4"; }
@@ -1221,11 +1253,135 @@
             showToast("Tutti i dati sono stati azzerati");
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function initAppOnce() {
+            if (appInitialized) return;
+            appInitialized = true;
             renderBackgroundLogoPattern(); populateMonthSelector(); loadState();
             document.getElementById('trimestre-selector').value = String(selectedTrimestre);
             document.getElementById('month-year-selector').value = `${selectedYear}-${selectedMonth}`;
             syncKpi1InputsFromSelectedMonth(); updateMonthLabelsUI(); renderQuarterMonthPills(); renderMonthlyTable(); lucide.createIcons(); calculateAll(false);
+        }
+        window.__cotralInitApp = initAppOnce;
+    </script>
+
+    <!-- FIREBASE AUTH + WHITELIST FIRESTORE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDWHNRJ_kahoaabpbSpZQhzA7I9LOc5nug",
+            authDomain: "cotral-kpi-app.firebaseapp.com",
+            projectId: "cotral-kpi-app",
+            storageBucket: "cotral-kpi-app.firebasestorage.app",
+            messagingSenderId: "222424990670",
+            appId: "1:222424990670:web:21bd19a65ce1f404d7219f"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const gateEl = document.getElementById("auth-gate");
+        const shellEl = document.getElementById("app-shell");
+        const checkingEl = document.getElementById("auth-checking");
+        const formEl = document.getElementById("auth-login-form");
+        const errorEl = document.getElementById("auth-error");
+        const submitBtn = document.getElementById("auth-submit-btn");
+        const logoutBtn = document.getElementById("auth-logout-btn");
+
+        function showError(msg) {
+            errorEl.textContent = msg;
+            errorEl.classList.remove("hidden");
+        }
+        function clearError() {
+            errorEl.textContent = "";
+            errorEl.classList.add("hidden");
+        }
+        function showLogin(msg = "") {
+            shellEl.classList.add("hidden");
+            gateEl.classList.remove("hidden");
+            checkingEl.classList.add("hidden");
+            formEl.classList.remove("hidden");
+            if (msg) showError(msg);
+        }
+        function showApp() {
+            clearError();
+            gateEl.classList.add("hidden");
+            shellEl.classList.remove("hidden");
+            window.__cotralInitApp?.();
+        }
+
+        async function isEmailAllowed(email) {
+            if (!email) return false;
+            try {
+                const ref = doc(db, "allowed_users", email.toLowerCase());
+                const snap = await getDoc(ref);
+                return snap.exists() && snap.data()?.active === true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        formEl.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearError();
+            submitBtn.disabled = true;
+            const email = document.getElementById("auth-email").value.trim().toLowerCase();
+            const password = document.getElementById("auth-password").value;
+
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                const allowed = await isEmailAllowed(cred.user.email);
+                if (!allowed) {
+                    await signOut(auth);
+                    showLogin("Email non autorizzata all'accesso.");
+                }
+            } catch (_) {
+                showLogin("Email o password non validi.");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            await signOut(auth);
+        });
+
+        document.addEventListener("visibilitychange", async () => {
+            if (document.visibilityState === "visible" && auth.currentUser) {
+                const allowed = await isEmailAllowed(auth.currentUser.email);
+                if (!allowed) {
+                    await signOut(auth);
+                    showLogin("Il tuo accesso è stato revocato.");
+                }
+            }
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                showLogin();
+                return;
+            }
+            checkingEl.classList.remove("hidden");
+            formEl.classList.add("hidden");
+            const allowed = await isEmailAllowed(user.email);
+            if (allowed) {
+                showApp();
+            } else {
+                await signOut(auth);
+                showLogin("Email non autorizzata all'accesso.");
+            }
         });
     </script>
 </body>
